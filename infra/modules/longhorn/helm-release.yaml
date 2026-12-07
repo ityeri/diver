@@ -1,0 +1,43 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: longhorn
+  namespace: longhorn-system
+spec:
+  interval: 1h
+  url: https://charts.longhorn.io
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: longhorn
+  namespace: longhorn-system
+spec:
+  interval: 30m
+  chart:
+    spec:
+      chart: longhorn
+      version: "1.x.x"
+      sourceRef: { kind: HelmRepository, name: longhorn }
+  install:
+    crds: CreateReplace
+  upgrade:
+    crds: CreateReplace
+    remediation: { retries: 0 }
+  values:
+    preUpgradeChecker:
+      jobEnabled: false
+      # Preventing conflicts between gitops and hooks
+      # Just recommended by official docs. Im not sure myself what it does exactly
+    persistence: # Settings for the default storage class (claass name is `longhorn`) of longhorn
+      defaultClass: true
+      defaultClassReplicaCount: 2 # Temporary; change after charine's new node!!!!!!!!!!!!!!!!!!
+    defaultSettings: # Default setting for unfilled fields of other storage classes
+      createDefaultDiskLabeledNodes: true
+      # No storages on nodes without label (node.longhorn.io/create-default-disk)
+      # So you have to adding a label manually to make a storage in specific node
+      defaultDataPath: /var/lib/longhorn
+      # Default value of longhorn
+      defaultReplicaCount: 2
+      storageMinimalAvailablePercentage: 15
+      nodeDownPodDeletionPolicy: delete-both-statefulset-and-deployment-pod
