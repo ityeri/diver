@@ -17,7 +17,7 @@ spec:
   chart:
     spec:
       chart: longhorn
-      version: "1.x.x"
+      version: "1.13.0"
       sourceRef: { kind: HelmRepository, name: longhorn }
   install:
     crds: CreateReplace
