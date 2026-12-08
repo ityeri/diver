@@ -42,6 +42,10 @@ spec:
     matchLabels:
       kubernetes.io/os: linux
   interfaces:
+    # For node-00 (or general x64_86 machine)
     - ^enp[0-9]+s[0-9]+$
+    # For node-01 (or general rpi machine)
+    - ^end[0-9]+$
+    - ^bond[0-9]+$
   externalIPs: false
   loadBalancerIPs: true
