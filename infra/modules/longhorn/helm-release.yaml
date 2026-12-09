@@ -26,18 +26,20 @@ spec:
     remediation: { retries: 0 }
   values:
     preUpgradeChecker:
-      jobEnabled: false
       # Preventing conflicts between gitops and hooks
-      # Just recommended by official docs. Im not sure myself what it does exactly
-    persistence: # Settings for the default storage class (claass name is `longhorn`) of longhorn
+      # Just recommended by official docs. Im not sure what it does exactly
+      jobEnabled: false
+
+    persistence: # Settings for the default storage class `longhorn`
       defaultClass: true
       defaultClassReplicaCount: 2 # Temporary; change after charine's new node!!!!!!!!!!!!!!!!!!
-    defaultSettings: # Default setting for unfilled fields of other storage classes
-      createDefaultDiskLabeledNodes: true
+
+    defaultSettings: # Overall longhorn default settings
       # No storages on nodes without label (node.longhorn.io/create-default-disk)
       # So you have to adding a label manually to make a storage in specific node
+      createDefaultDiskLabeledNodes: true
+      # Default value of longhorn. Mostly not used and overrided by node annotations
       defaultDataPath: /var/lib/longhorn
-      # Default value of longhorn
       defaultReplicaCount: 2
       storageMinimalAvailablePercentage: 15
       nodeDownPodDeletionPolicy: delete-both-statefulset-and-deployment-pod
