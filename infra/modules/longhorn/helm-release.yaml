@@ -33,6 +33,7 @@ spec:
     persistence: # Settings for the default storage class `longhorn`
       defaultClass: true
       defaultClassReplicaCount: 2 # Temporary; change after charine's new node!!!!!!!!!!!!!!!!!!
+      reclaimPolicy: Retain
 
     defaultSettings: # Overall longhorn default settings
       # No storages on nodes without label (node.longhorn.io/create-default-disk)
