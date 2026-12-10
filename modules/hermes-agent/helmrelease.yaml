@@ -72,9 +72,7 @@ spec:
 
     persistence:
       enabled: true
-      storageClass: local-path
-      size: 5Gi
-      accessMode: ReadWriteOnce
+      existingClaim: hermes-agent-data
 
     browser:
       shm:
@@ -107,26 +105,6 @@ spec:
   postRenderers:
     - kustomize:
         patches:
-          - patch: |-
-              apiVersion: apps/v1
-              kind: Deployment
-              metadata:
-                name: hermes-agent
-              spec:
-                template:
-                  spec:
-                    affinity:
-                      nodeAffinity:
-                        requiredDuringSchedulingIgnoredDuringExecution:
-                          nodeSelectorTerms:
-                            - matchExpressions:
-                                - key: kubernetes.io/hostname
-                                  operator: In
-                                  values:
-                                    - node-00-k8scp
-            target:
-              kind: Deployment
-              name: hermes-agent
           # Allow s6-overlay to initialize as root then drop to uid 1000
           - patch: |-
               apiVersion: apps/v1
@@ -165,7 +143,7 @@ spec:
             target:
               kind: Deployment
               name: hermes-agent
-          # The Discord settings come from the sealed secret, not from the chart
+          # Discord settings come from the sealed secret, not from the chart
           - patch: |-
               apiVersion: apps/v1
               kind: Deployment
