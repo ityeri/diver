@@ -7,11 +7,14 @@ ENDPOINT = 'https://10.0.0.10:6443'
 os.makedirs('./gen/nodes/', exist_ok=True)
 
 subprocess.run([
-    'talosctl', 'gen', 'config', 'diver', f'{ENDPOINT}',
+    'talosctl', 'gen', 'config', 'diver-cluster', f'{ENDPOINT}',
     '--with-secrets', './gen/secrets.yaml',
     '--config-patch', '@./node-config/common.yaml',
     '--output-dir', './gen/',
     '--force'
+])
+subprocess.run([
+    'talosctl', '--talosconfig', './gen/talosconfig', 'config', 'endpoint', '10.0.0.10'
 ])
 
 cp_patches = Path('./node-config/nodes/').glob('cp-*.yaml')
