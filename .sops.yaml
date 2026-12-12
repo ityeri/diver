@@ -1,0 +1,4 @@
+creation_rules:
+  - path_regex: .*\.sops\.yaml$ # **/*.sops.yaml
+    age: >-
+      age1unkdrltyc0rckcmq6vry4yrm7u265hh2n6z2dskl3hdl03jk2sxqc3aha7

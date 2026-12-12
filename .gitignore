@@ -1,0 +1,5 @@
+gen/
+.venv
+**/__pycache__/
+talosconfig
+kubeconfig

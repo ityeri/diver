@@ -1,0 +1,46 @@
+{
+  description = "talos os & kube workspace";
+
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    utils.url = "github:numtide/flake-utils";
+  };
+
+  outputs =
+    {
+      self,
+      nixpkgs,
+      utils,
+    }:
+    utils.lib.eachDefaultSystem (
+      system:
+      let
+        pkgs = import nixpkgs { inherit system; };
+      in
+      {
+        devShells.default = pkgs.mkShell {
+          buildInputs = with pkgs; [
+            uv
+            talosctl
+            kubectl
+            fluxcd
+            kubeseal # sealed-secrets
+            openssl
+            sops
+            age
+          ];
+
+          shellHook = ''
+            export TALOSCONFIG=$(pwd)/gen/talosconfig
+            export KUBECONFIG=$(pwd)/gen/kubeconfig
+
+            chmod u+x ./scripts/gen-secrets.sh
+
+            alias gen-secrets="./scripts/gen-secrets.sh"
+            alias gen-node-configs="uv run python ./scripts/gen_node_configs.py"
+            alias validate-kube="uv run python ./scripts/validate_kube.py"
+          '';
+        };
+      }
+    );
+}

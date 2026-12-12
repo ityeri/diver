@@ -1,0 +1,19 @@
+machine:
+  network:
+    interfaces:
+      - interface: end0
+        dhcp: false
+        addresses:
+          - 10.0.0.11/24
+        routes:
+          - gateway: 10.0.0.254
+
+  install:
+    disk: /dev/sda
+    # This is custom image.
+    # I still don't know why but sometimes, default installation image for rpi4 isn't working
+    image: ghcr.io/ityeri/sbc-raspberrypi:v0.3.0
+---
+apiVersion: v1alpha1
+kind: HostnameConfig
+hostname: w-00
