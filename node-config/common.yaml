@@ -1,42 +1,27 @@
-machine:
-  network:
-    interfaces: [] # Like enp2s0, as an element
-    # E.g.
-    # - interface: end0
-    #   dhcp: false
-    #   addresses:
-    #     - 10.0.0.11/24
-    #
-    # # DONT FORGET THIS `routes` FIELD
-    # # Since the dhcp is false, talosos cannot find the gateway address itself
-    #   routes:
-    #     - gateway: 10.0.0.254
-
-    nameservers:
-      - 8.8.8.8
-      - 1.1.1.1
-
-  features:
-    rbac: true
-    stableHostname: true
-    apidCheckExtKeyUsage: true
-  install:
-    disk: FILL ME
-    wipe: true
-  disks: [] # Extra disks here
-
-cluster:
-  clusterName: diver-cluster
-  allowSchedulingOnControlPlanes: true
-  network:
-    cni:
-      name: none
-  apiServer:
-    certSANs:
-      - 10.0.0.10
-    disablePodSecurityPolicy: true
-  proxy:
-    disabled: true
+# Patch applied to both controlplane and worker configs (talosctl >= v1.14 document format)
+# Network interfaces (LinkConfig) and the install disk are node specific: see ./nodes/*.yaml
+#
+# E.g. (node patch)
+# ---
+# apiVersion: v1alpha1
+# kind: LinkConfig
+# name: end0
+# addresses:
+#   - address: 10.0.0.11/24
+# # DONT FORGET THIS `routes` FIELD
+# # With a static address, talosos cannot find the gateway address itself
+# routes:
+#   - gateway: 10.0.0.254
+apiVersion: v1alpha1
+kind: ResolverConfig
+nameservers:
+  - address: 8.8.8.8
+  - address: 1.1.1.1
+---
+apiVersion: v1alpha1
+kind: UnattendedInstallConfig
+provisioning:
+  wipe: true
 ---
 apiVersion: v1alpha1
 kind: HostnameConfig

@@ -1,0 +1,23 @@
+# Patch applied to controlplane configs only.
+# These documents do not exist in the worker config, so they cannot live in common.yaml
+
+# CNI: none (Cilium is installed separately)
+apiVersion: v1alpha1
+kind: KubeFlannelCNIConfig
+$patch: delete
+---
+# Cilium replaces kube-proxy
+apiVersion: v1alpha1
+kind: KubeProxyConfig
+enabled: false
+---
+apiVersion: v1alpha1
+kind: KubeAPIServerConfig
+certExtraSANs:
+  - 10.0.0.10
+---
+# Allow scheduling workloads on control planes (removes the control-plane NoSchedule taint)
+apiVersion: v1alpha1
+kind: KubeNodeConfig
+taints:
+  $patch: delete

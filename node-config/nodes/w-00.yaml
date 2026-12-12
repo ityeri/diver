@@ -1,18 +1,21 @@
-machine:
-  network:
-    interfaces:
-      - interface: end0
-        dhcp: false
-        addresses:
-          - 10.0.0.11/24
-        routes:
-          - gateway: 10.0.0.254
-
-  install:
-    disk: /dev/sda
-    # This is custom image.
-    # I still don't know why but sometimes, default installation image for rpi4 isn't working
-    image: ghcr.io/ityeri/sbc-raspberrypi:v0.3.0
+apiVersion: v1alpha1
+kind: LinkConfig
+name: end0
+addresses:
+  - address: 10.0.0.11/24
+routes:
+  - gateway: 10.0.0.254
+---
+apiVersion: v1alpha1
+kind: UnattendedInstallConfig
+installer:
+  # This is custom image.
+  # I still don't know why but sometimes, default installation image for rpi4 isn't working
+  # TODO As I know, this image is based on old version of talosos which can't understand the latest talosos config form
+  image: ghcr.io/ityeri/sbc-raspberrypi:v0.3.0
+provisioning:
+  diskSelector:
+    match: disk.dev_path == "/dev/sda"
 ---
 apiVersion: v1alpha1
 kind: HostnameConfig

@@ -10,6 +10,7 @@ subprocess.run([
     'talosctl', 'gen', 'config', 'diver-cluster', f'{ENDPOINT}',
     '--with-secrets', './gen/secrets.yaml',
     '--config-patch', '@./node-config/common.yaml',
+    '--config-patch-control-plane', '@./node-config/controlplane.yaml',
     '--output-dir', './gen/',
     '--force'
 ])
