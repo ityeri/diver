@@ -16,6 +16,9 @@ subprocess.run([
 subprocess.run([
     'talosctl', '--talosconfig', './gen/talosconfig', 'config', 'endpoint', '10.0.0.10'
 ])
+subprocess.run([
+    'talosctl', 'kubeconfig', '-n', '10.0.0.10', './gen/kubeconfig'
+])
 
 cp_patches = Path('./node-config/nodes/').glob('cp-*.yaml')
 worker_patches = Path('./node-config/nodes/').glob('w-*.yaml')
