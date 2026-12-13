@@ -3,3 +3,4 @@ gen/
 **/__pycache__/
 talosconfig
 kubeconfig
+.direnv/
