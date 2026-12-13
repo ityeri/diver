@@ -25,7 +25,7 @@ spec:
                   - key: kubernetes.io/hostname
                     operator: In
                     values:
-                      - node-00-k8scp
+                      - cp-00
       initContainers:
         - name: install-graalvm
           image: ghcr.io/graalvm/jdk-community:25
