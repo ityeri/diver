@@ -9,16 +9,12 @@ os.makedirs('./gen/nodes/', exist_ok=True)
 subprocess.run([
     'talosctl', 'gen', 'config', 'diver-cluster', f'{ENDPOINT}',
     '--with-secrets', './gen/secrets.yaml',
+    '--output-types', 'controlplane,worker'
+    '--output-dir', './gen/',
+
     '--config-patch', '@./node-config/common.yaml',
     '--config-patch-control-plane', '@./node-config/controlplane.yaml',
-    '--output-dir', './gen/',
     '--force'
-])
-subprocess.run([
-    'talosctl', '--talosconfig', './gen/talosconfig', 'config', 'endpoint', '10.0.0.10'
-])
-subprocess.run([
-    'talosctl', 'kubeconfig', '-n', '10.0.0.10', './gen/kubeconfig'
 ])
 
 cp_patches = Path('./node-config/nodes/').glob('cp-*.yaml')

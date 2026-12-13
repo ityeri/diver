@@ -35,9 +35,11 @@
             export KUBECONFIG=$(pwd)/gen/kubeconfig
 
             chmod u+x ./scripts/gen-secrets.sh
+            chmod u+x ./scripts/gen-configs.sh
 
             alias gen-secrets="./scripts/gen-secrets.sh"
-            alias gen-configs="uv run python ./scripts/gen_configs.py"
+            alias gen-configs="./scripts/gen-configs.sh"
+            alias gen-node-configs="uv run python ./scripts/gen_node_configs.py"
             alias validate-kube="uv run python ./scripts/validate_kube.py"
           '';
         };
