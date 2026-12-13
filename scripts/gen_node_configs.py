@@ -9,7 +9,7 @@ os.makedirs('./gen/nodes/', exist_ok=True)
 subprocess.run([
     'talosctl', 'gen', 'config', 'diver-cluster', f'{ENDPOINT}',
     '--with-secrets', './gen/secrets.yaml',
-    '--output-types', 'controlplane,worker'
+    '--output-types', 'controlplane,worker',
     '--output-dir', './gen/',
 
     '--config-patch', '@./node-config/common.yaml',

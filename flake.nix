@@ -23,8 +23,10 @@
             uv
             talosctl
             kubectl
+            k9s
             fluxcd
             kubeseal # sealed-secrets
+            kubernetes-helm
             openssl
             sops
             age
@@ -37,10 +39,10 @@
             chmod u+x ./scripts/gen-secrets.sh
             chmod u+x ./scripts/gen-configs.sh
 
-            alias gen-secrets="./scripts/gen-secrets.sh"
-            alias gen-configs="./scripts/gen-configs.sh"
-            alias gen-node-configs="uv run python ./scripts/gen_node_configs.py"
-            alias validate-kube="uv run python ./scripts/validate_kube.py"
+            # alias gen-secrets="./scripts/gen-secrets.sh"
+            # alias gen-configs="./scripts/gen-configs.sh"
+            # alias gen-node-configs="uv run python ./scripts/gen_node_configs.py"
+            # alias validate-kube="uv run python ./scripts/validate_kube.py"
           '';
         };
       }
