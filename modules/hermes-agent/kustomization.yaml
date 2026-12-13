@@ -6,4 +6,4 @@ resources:
   - ./helmrelease.yaml
   - ./pvc.yaml
   - ./sealed-secret.yaml
-  - ./workspace-vm/
+  - ./workspace/

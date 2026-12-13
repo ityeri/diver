@@ -1,11 +1,11 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: hermes-workspace
+  name: workspace
   namespace: hermes-agent
   labels:
     app.kubernetes.io/name: hermes-workspace
-    app.kubernetes.io/component: workspace-vm
+    app.kubernetes.io/component: workspace
 spec:
   replicas: 1
   strategy:
@@ -17,7 +17,7 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: hermes-workspace
-        app.kubernetes.io/component: workspace-vm
+        app.kubernetes.io/component: workspace
     spec:
       securityContext:
         runAsNonRoot: false
@@ -51,7 +51,7 @@ spec:
               containerPort: 2222
               protocol: TCP
           volumeMounts:
-            - name: workspace-data
+            - name: data
               mountPath: /config
             - name: ssh-pubkey
               mountPath: /run/secrets/ssh
@@ -64,9 +64,9 @@ spec:
               cpu: "2"
               memory: 2Gi
       volumes:
-        - name: workspace-data
+        - name: data
           persistentVolumeClaim:
-            claimName: hermes-workspace-data
+            claimName: workspace
         - name: ssh-pubkey
           secret:
             secretName: hermes-workspace-ssh
