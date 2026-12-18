@@ -51,7 +51,7 @@ spec:
           volumeMounts:
             - name: data
               mountPath: /config
-            - name: ssh-pubkey
+            - name: workspace-ssh-key
               mountPath: /run/secrets/ssh
               readOnly: true
           resources:
@@ -65,9 +65,9 @@ spec:
         - name: data
           persistentVolumeClaim:
             claimName: workspace
-        - name: ssh-pubkey
+        - name: workspace-ssh-key
           secret:
-            secretName: hermes-workspace-ssh
+            secretName: workspace-ssh
             items:
               - key: authorizedKeys
                 path: authorized_keys
