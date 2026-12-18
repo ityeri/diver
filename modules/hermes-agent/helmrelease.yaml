@@ -90,7 +90,7 @@ spec:
     extraVolumes:
       - name: workspace-ssh-key
         secret:
-          secretName: hermes-workspace-ssh
+          secretName: workspace-ssh
           defaultMode: 0644
           items:
             - key: idEd25519
