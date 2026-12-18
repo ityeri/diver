@@ -72,7 +72,7 @@ spec:
 
     persistence:
       enabled: true
-      existingClaim: hermes-agent-data
+      existingClaim: hermes-agent
 
     browser:
       shm:
