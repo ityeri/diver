@@ -48,7 +48,7 @@ spec:
           gateway_timeout: 1800
         terminal:
           backend: ssh
-          ssh_host: hermes-workspace.hermes-agent.svc.cluster.local
+          ssh_host: workspace.hermes-agent.svc.cluster.local
           ssh_user: agent
           ssh_port: 22
           ssh_key: /run/secrets/workspace-ssh/id_ed25519
