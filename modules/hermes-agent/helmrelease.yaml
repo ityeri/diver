@@ -60,10 +60,8 @@ spec:
           allow_private_urls: false
 
     env:
-      # Discord-related variables are in the kustomization.yaml file as a patch
-      # That patch will be applied to the raw-manifests.yaml file
-      DISCORD_ALLOWED_USERS: "Referenced from sealed-secret.yaml"
-      DISCORD_HOME_CHANNEL: "Referenced from sealed-secret.yaml"
+      DISCORD_ALLOWED_USERS: "Overrided by hermes-agent-secret"
+      DISCORD_HOME_CHANNEL: "Overrided by hermes-agent-secret"
       WHATSAPP_ENABLED: "false"
       AGENT_BROWSER_ARGS: "--no-sandbox"
 
@@ -143,7 +141,7 @@ spec:
             target:
               kind: Deployment
               name: hermes-agent
-          # Discord settings come from the sealed secret, not from the chart
+          # Preventing values from secret being overrided by default value of chart
           - patch: |-
               apiVersion: apps/v1
               kind: Deployment

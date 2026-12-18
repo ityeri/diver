@@ -28,6 +28,8 @@
             kubeseal # sealed-secrets
             kubernetes-helm
             openssl
+            jq
+
             sops
             age
           ];
