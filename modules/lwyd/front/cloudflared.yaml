@@ -21,7 +21,7 @@ spec:
             - 0.0.0.0:2000
             - run
             - --token
-            - $TUNNEL_TOKEN
+            - $(TUNNEL_TOKEN)
           env:
             - name: TUNNEL_TOKEN
               valueFrom:
