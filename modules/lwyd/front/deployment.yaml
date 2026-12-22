@@ -1,25 +1,25 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: lwyd-front
+  name: front
   namespace: lwyd
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: lwyd-front
+      app: front
   template:
     metadata:
       labels:
-        app: lwyd-front
+        app: front
     spec:
       containers:
-        - name: lwyd-front
+        - name: front
           image: ghcr.io/ityeri/lwyd-webfront:develop
           imagePullPolicy: Always
           env:
             - name: API_HOST
-              value: "lwyd-back"
+              value: "back"
             - name: API_PORT
               value: "8000"
             - name: NGINX_ENVSUBST_FILTER

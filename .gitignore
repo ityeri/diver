@@ -4,3 +4,4 @@ gen/
 talosconfig
 kubeconfig
 .direnv/
+.DS_Store

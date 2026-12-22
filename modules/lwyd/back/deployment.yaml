@@ -1,20 +1,20 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: lwyd-back
+  name: back
   namespace: lwyd
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: lwyd-back
+      app: back
   template:
     metadata:
       labels:
-        app: lwyd-back
+        app: back
     spec:
       containers:
-        - name: lwyd-back
+        - name: back
           image: ghcr.io/ityeri/lwyd_back:develop
           imagePullPolicy: Always
           env:

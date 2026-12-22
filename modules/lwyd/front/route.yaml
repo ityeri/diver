@@ -12,6 +12,6 @@ spec:
     - diver.ac
   rules:
     - backendRefs:
-        - name: lwyd-front
+        - name: front
           kind: Service
           port: 80
