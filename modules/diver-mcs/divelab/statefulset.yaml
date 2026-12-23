@@ -79,7 +79,7 @@ spec:
 
           resources:
             requests:
-              cpu: 50m
+              cpu: 400m
               memory: 128Mi
             limits:
               cpu: "4"
