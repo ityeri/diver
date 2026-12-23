@@ -7,7 +7,7 @@ metadata:
     app.kubernetes.io/name: raw5
 spec:
   serviceName: raw5
-  replicas: 1 # Paper는 수평 확장 불가, 항상 1
+  replicas: 1
   selector:
     matchLabels:
       app.kubernetes.io/name: raw5
@@ -54,33 +54,40 @@ spec:
               containerPort: 25575
 
           env:
-            - name: EULA
-              value: "TRUE"
-            - name: TYPE
-              value: "PAPER"
             - name: VERSION
               value: "26.2"
+
+            - name: INIT_MEMORY
+              value: "128M"
+            - name: MAX_MEMORY
+              value: "6G"
+
             - name: MEMORY
               value: "4G"
+
             - name: MOTD
               value: "§b5번째 쌩야생"
             - name: DIFFICULTY
               value: "normal"
             - name: MAX_PLAYERS
               value: "50"
-            # minegate 에서 인증 함. 원래 벨로 쓸때 리프 서버에선 online mode 끄는거랑 같은 이치
+
+            # Minecraft account authentication is done by minegate
             - name: ONLINE_MODE
-              value: "FALSE" # 임시로 킴
-            # paper-global.yml 안의 ${CFG_...} 치환 활성화
+              value: "FALSE"
+
+            # Enable ${CFG_...} replacement for paper-global.yml (reference form in configmap.yaml)
             - name: REPLACE_ENV_VARIABLES
               value: "TRUE"
             - name: ENV_VARIABLE_PREFIX
               value: "CFG_"
+
             - name: CFG_VELOCITY_SECRET
               valueFrom:
                 secretKeyRef:
                   name: raw5-secret
                   key: velocitySecret
+
             - name: ENABLE_RCON
               value: "true"
             - name: RCON_PASSWORD
@@ -88,30 +95,33 @@ spec:
                 secretKeyRef:
                   name: raw5-secret
                   key: rconPassword
+
             - name: VIEW_DISTANCE
               value: "512"
             - name: TICKS_PER_AUTOSAVE
               value: "1200"
+
             # 지랄관련 설정
             - name: JAVA_HOME
               value: /jdk/graalvm
             - name: USE_MEOWICE_GRAALVM_FLAGS # 지랄 최적화 플래그
               value: "true"
+
           volumeMounts:
             - name: data
               mountPath: /data
             - name: config-override
               mountPath: /config
-            - name: jdk # initContainers 쪽에서 받은 지랄을 마운트 해줘야됨
+            - name: jdk # We have to mount the gerall vm installed by the initContainer
               mountPath: /jdk
               readOnly: true
 
           resources:
             requests:
-              cpu: 200m
-              memory: 4Gi
+              cpu: 50m
+              memory: 128Mi
             limits:
-              cpu: "4"
+              cpu: "6"
               memory: 8Gi
 
           readinessProbe:
