@@ -90,7 +90,7 @@ spec:
               port: 25565
             initialDelaySeconds: 30
             periodSeconds: 10
-            failureThreshold: 9
+            failureThreshold: 15
 
           livenessProbe:
             tcpSocket:
