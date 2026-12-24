@@ -120,19 +120,25 @@ spec:
               cpu: "6"
               memory: 8Gi
 
+          startupProbe:
+            exec:
+              command: ["mc-health"]
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 12
+
           readinessProbe:
             tcpSocket:
               port: 25565
-            initialDelaySeconds: 60
             periodSeconds: 10
-            failureThreshold: 15
+            failureThreshold: 12
 
           livenessProbe:
             tcpSocket:
               port: 25565
-            initialDelaySeconds: 60
-            periodSeconds: 20
-            failureThreshold: 3
+            initialDelaySeconds: 120
+            periodSeconds: 10
+            failureThreshold: 12
 
       volumes:
         - name: config-override
