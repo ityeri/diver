@@ -48,6 +48,11 @@ spec:
             - name: VERSION
               value: "26.2"
 
+            - name: EULA
+              value: "TRUE"
+            - name: TYPE
+              value: "PAPER"
+
             - name: INIT_MEMORY
               value: "128M"
             - name: MAX_MEMORY
